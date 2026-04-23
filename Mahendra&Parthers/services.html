@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Services | Mahendra & Partners</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+
+/* =====================
+   GLOBAL
+===================== */
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body {
+    background:#0b1220;
+    color:#e5e7eb;
+}
+
+/* =====================
+   HEADER
+===================== */
+header {
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:rgba(13,27,42,0.7);
+    backdrop-filter:blur(12px);
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+header h2 {
+    color:#d4af37;
+}
+
+nav a {
+    color:#e5e7eb;
+    margin-left:22px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover {
+    color:#d4af37;
+}
+
+/* =====================
+   HERO TITLE
+===================== */
+.hero-title {
+    text-align:center;
+    padding:80px 20px 30px;
+}
+
+.hero-title h1 {
+    font-size:42px;
+    opacity:0;
+}
+
+.hero-title p {
+    color:#94a3b8;
+    margin-top:10px;
+    opacity:0;
+}
+
+/* =====================
+   CONTAINER GRID
+===================== */
+.container {
+    padding:40px 60px 100px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+/* =====================
+   CARD PREMIUM
+===================== */
+.card {
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    padding:28px;
+    border-radius:16px;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+    opacity:0;
+    transform:translateY(30px);
+}
+
+.card:hover {
+    transform:translateY(-10px);
+    border-color:#d4af37;
+    box-shadow:0 20px 50px rgba(212,175,55,0.15);
+}
+
+.card h3 {
+    color:#f5d76e;
+    margin-bottom:10px;
+}
+
+.card p {
+    color:#cbd5e1;
+    line-height:1.6;
+}
+
+/* ICON STYLE */
+.icon {
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer {
+    background:#0d1b2a;
+    text-align:center;
+    padding:25px;
+    color:#9ca3af;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    header {
+        flex-direction:column;
+        gap:10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Mahendra & Partners</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero-title">
+    <h1 id="title">Professional Legal Services</h1>
+    <p id="desc">Complete legal solutions for individuals and corporations</p>
+</div>
+
+<!-- SERVICES -->
+<div class="container">
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">⚖️</div>
+            <h3>Civil Law</h3>
+            <p>Resolution of contract disputes, property cases, and breaches of agreement.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>Criminal Law</h3>
+            <p>Legal assistance in criminal cases from start to finish.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏢</div>
+            <h3>Business Law</h3>
+            <p>Company legal compliance, contracts, and corporate advisory.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💬</div>
+            <h3>Legal Consultation</h3>
+            <p>Fast consultation with our professional legal team.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Mahendra & Partners
+</footer>
+
+<script>
+
+/* HERO ANIMATION */
+gsap.to("#title", {opacity:1, y:0, duration:1});
+gsap.to("#desc", {opacity:1, y:0, duration:1, delay:0.3});
+
+/* CARD ANIMATION */
+gsap.utils.toArray(".card").forEach((card, i) => {
+    gsap.to(card, {
+        opacity:1,
+        y:0,
+        duration:0.8,
+        delay:i * 0.2,
+        ease:"power3.out"
+    });
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahendra & Partners</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: #e5e7eb;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+header h2 {
+    color: #fae104;
+    font-size: 18px;
+}
+
+nav a {
+    margin-left: 18px;
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* MAIN */
+.main {
+    height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 40px 30px;
+    border-radius: 18px;
+    text-align: center;
+    width: 360px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* LOGO */
+.logo {
+    width: 70px;
+    margin-bottom: 15px;
+}
+
+/* TEXT */
+h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+p {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
+
+/* BUTTON SECTION */
+.button-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* WA BUTTON */
+.btn-wa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 20px;
+    border-radius: 50px;
+    background: #25D366;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* CALL BUTTON */
+.btn-call {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 20px;
+    border-radius: 50px;
+    background: #38bdf8;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* FLOAT BUTTONS */
+.floating-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.float-wa, .float-call {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.float-wa {
+    background: #25D366;
+}
+
+.float-call {
+    background: #38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Mahendra & Partners</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<div class="main">
+    <div class="card" id="card">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="logo">
+
+        <h1>Legal Consultation</h1>
+        <p>Fast & professional legal assistance</p>
+
+        <div class="button-section">
+
+            <a id="waBtn" class="btn-wa" target="_blank">
+                💬 WhatsApp Chatting
+            </a>
+
+            <a id="callBtn" class="btn-call">
+                📞 Call Now
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- FLOAT BUTTONS -->
+<div class="floating-container">
+    <a id="floatWa" class="float-wa">💬</a>
+    <a id="floatCall" class="float-call">📞</a>
+</div>
+
+<script>
+
+// ===== CONFIG =====
+let number = "628159966589";
+
+// WhatsApp
+let waMessage = "Hello, I would like to consult with Mahendra & Partners";
+let waLink = `https://wa.me/${number}?text=${encodeURIComponent(waMessage)}`;
+
+// Call (IMPORTANT FORMAT FIXED)
+let callLink = `tel:+${number}`;
+
+// APPLY LINKS
+document.getElementById("waBtn").href = waLink;
+document.getElementById("floatWa").href = waLink;
+
+document.getElementById("callBtn").href = callLink;
+document.getElementById("floatCall").href = callLink;
+
+// ANIMATION
+gsap.from("#card", {
+    opacity: 0,
+    y: 40,
+    duration: 1
+});
+
+gsap.from(".btn-wa", {opacity:0, x:-20, duration:0.8, delay:0.3});
+gsap.from(".btn-call", {opacity:0, x:20, duration:0.8, delay:0.4});
+
+</script>
+
+</body>
+</html>

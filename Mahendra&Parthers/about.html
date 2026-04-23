@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Mahendra & Partners</title>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+
+/* =====================
+   GLOBAL
+===================== */
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x:hidden;
+}
+
+:root {
+    --bg: #0b1220;
+    --text: #e5e7eb;
+    --header-bg: rgba(13,27,42,0.7);
+    --border: rgba(255,255,255,0.05);
+    --nav-color: #e5e7eb;
+    --accent: #ffd700;
+    --hero-bg: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)), url('img/meeting.jpg') center/contain;
+    --secondary: #cbd5e1;
+    --section-h2-color: #f5f5f5;
+    --underline: #d4af37;
+    --card-bg: rgba(255,255,255,0.05);
+    --card-border: rgba(255,255,255,0.08);
+    --card-h3: #f5d76e;
+    --card-p: #cbd5e1;
+    --cta-bg: linear-gradient(135deg,#0d1b2a,#111827);
+    --cta-p: #cbd5e1;
+    --cta-a-bg: linear-gradient(135deg,#d4af37,#f5d76e);
+    --footer-bg: #0d1b2a;
+    --footer-color: #9ca3af;
+}
+
+.light-mode {
+    --bg: #ffffff;
+    --text: #333333;
+    --header-bg: rgba(255,255,255,0.9);
+    --border: rgba(0,0,0,0.05);
+    --nav-color: #333333;
+    --accent: #d4af37;
+    --hero-bg: linear-gradient(rgba(255,255,255,0.6),rgba(255,255,255,0.8)), url('img/meeting.jpg') center/contain;
+    --secondary: #666666;
+    --section-h2-color: #333333;
+    --underline: #d4af37;
+    --card-bg: rgba(0,0,0,0.05);
+    --card-border: rgba(0,0,0,0.1);
+    --card-h3: #d4af37;
+    --card-p: #666666;
+    --cta-bg: linear-gradient(135deg,#f0f0f0,#ffffff);
+    --cta-p: #666666;
+    --cta-a-bg: linear-gradient(135deg,#d4af37,#f5d76e);
+    --footer-bg: #333333;
+    --footer-color: #cccccc;
+}
+
+/* =====================
+   HEADER MODERN
+===================== */
+header {
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:rgba(13,27,42,0.7);
+    backdrop-filter:blur(12px);
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+header h2 {
+    color:#ffd700;
+    letter-spacing:1px;
+}
+
+nav a {
+    color:#e5e7eb;
+    margin-left:22px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover {
+    color:#ffd700;
+}
+
+/* =====================
+   HERO
+===================== */
+.hero {
+    height:80vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+        url('img/meeting.jpg') center/contain;
+}
+
+.hero-content {
+    max-width:700px;
+}
+
+.hero h1 {
+    font-size:48px;
+    margin-bottom:15px;
+    opacity:0;
+}
+
+.hero p {
+    font-size:18px;
+    color:#cbd5e1;
+    opacity:0;
+}
+
+/* =====================
+   SECTION
+===================== */
+.section {
+    padding:90px 60px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.section h2 {
+    font-size:32px;
+    margin-bottom:25px;
+    color:#f5f5f5;
+    position:relative;
+}
+
+.section h2::after {
+    content:"";
+    width:60px;
+    height:3px;
+    background:#d4af37;
+    display:block;
+    margin-top:8px;
+}
+
+/* =====================
+   GRID CARD
+===================== */
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+/* CARD PREMIUM */
+.card {
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    padding:28px;
+    border-radius:16px;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+    transform:translateY(30px);
+    opacity:0;
+}
+
+.card:hover {
+    transform:translateY(-8px);
+    border-color:#d4af37;
+}
+
+.card h3 {
+    margin-bottom:10px;
+    color:#f5d76e;
+}
+
+.card p {
+    color:#cbd5e1;
+    line-height:1.6;
+}
+
+/* =====================
+   CTA
+===================== */
+.cta {
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(135deg,#0d1b2a,#111827);
+    margin-top:50px;
+}
+
+.cta h2 {
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.cta p {
+    color:#cbd5e1;
+}
+
+.cta a {
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 30px;
+    background:linear-gradient(135deg,#d4af37,#f5d76e);
+    color:#000;
+    font-weight:bold;
+    border-radius:50px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.cta a:hover {
+    transform:translateY(-3px);
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer {
+    background:#0d1b2a;
+    text-align:center;
+    padding:25px;
+    color:#9ca3af;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    header {
+        flex-direction:column;
+        gap:10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Mahendra & Partners</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 id="title">About the Firm</h1>
+        <p id="desc">Mahendra & Partners is a trusted legal partner that prioritizes integrity, precision, and fair outcomes.</p>
+    </div>
+</section>
+
+<!-- PROFILE -->
+<section class="section">
+    <h2>Firm Profile</h2>
+    <p>
+        Mahendra & Partners is a professional law firm handling a wide range of legal cases
+        for both individuals and corporations with strategic approaches, in-depth analysis, and the best possible outcomes.
+    </p>
+</section>
+
+<!-- VISION & MISSION -->
+<section class="section">
+    <h2>Vision & Mission</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Vision</h3>
+            <p>To become a trusted and leading law firm providing innovative legal solutions.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mission</h3>
+            <p>To deliver high-quality legal services while maintaining professional integrity.</p>
+        </div>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section class="section">
+    <h2>Our Values</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Integrity</h3>
+            <p>Honesty is the foundation of every step we take.</p>
+        </div>
+
+        <div class="card">
+            <h3>Professionalism</h3>
+            <p>Working with the highest legal standards.</p>
+        </div>
+
+        <div class="card">
+            <h3>Commitment</h3>
+            <p>Focused on delivering the best results for clients.</p>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+    <h2>Why Choose Us</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Extensive Experience</h3>
+            <p>Handling various complex legal cases.</p>
+        </div>
+
+        <div class="card">
+            <h3>Strategic Approach</h3>
+            <p>Every case is analyzed in depth.</p>
+        </div>
+
+        <div class="card">
+            <h3>Fast Response</h3>
+            <p>Our team is always ready to assist clients.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Need Legal Consultation?</h2>
+    <p>Our team is ready to assist you anytime.</p>
+    <a href="contact.html">Contact Us</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Mahendra & Partners
+</footer>
+
+<script>
+
+/* HERO ANIMATION */
+gsap.to("#title", {opacity:1, y:0, duration:1});
+gsap.to("#desc", {opacity:1, y:0, duration:1, delay:0.3});
+
+/* CARD ANIMATION */
+gsap.utils.toArray(".card").forEach((card, i) => {
+    gsap.to(card, {
+        opacity:1,
+        y:0,
+        duration:0.8,
+        delay:i * 0.2
+    });
+});
+
+</script>
+
+</body>
+</html>

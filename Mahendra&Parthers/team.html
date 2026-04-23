@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Team | Mahendra & Partners</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+
+/* GLOBAL */
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body {
+    background:#0b1220;
+    color:#e5e7eb;
+}
+
+/* HEADER */
+header {
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:rgba(13,27,42,0.7);
+    backdrop-filter:blur(12px);
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+header h2 { color:#d4af37; }
+
+nav a {
+    color:#e5e7eb;
+    margin-left:22px;
+    text-decoration:none;
+}
+
+nav a:hover { color:#d4af37; }
+
+/* TITLE */
+.title {
+    text-align:center;
+    padding:70px 20px 30px;
+}
+
+.title h1 {
+    font-size:42px;
+    opacity:0;
+}
+
+.title p {
+    color:#94a3b8;
+    margin-top:10px;
+    opacity:0;
+}
+
+/* GRID */
+.container {
+    padding:40px 60px 100px;
+}
+
+.team {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* CARD */
+.member {
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    overflow:hidden;
+    text-align:center;
+    padding-bottom:20px;
+
+    opacity:0;
+    transform:translateY(30px);
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.member:hover {
+    transform:translateY(-10px);
+    border-color:#d4af37;
+}
+
+/* IMAGE */
+.member img {
+    width:100%;
+    height:280px;
+    object-fit:contain;
+    background:#1a2a3a;
+    transition:0.4s;
+}
+
+.member:hover img {
+    transform:scale(1.05);
+}
+
+/* TEXT */
+.member h3 {
+    margin-top:15px;
+    color:#f5d76e;
+}
+
+.member p {
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+/* BADGE */
+.badge {
+    display:inline-block;
+    margin-top:8px;
+    padding:4px 10px;
+    font-size:12px;
+    background:#d4af37;
+    color:#000;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+/* FOOTER */
+footer {
+    background:#0d1b2a;
+    text-align:center;
+    padding:25px;
+    color:#9ca3af;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Mahendra & Partners</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a> 
+    </nav>
+</header>
+
+<!-- TITLE -->
+<div class="title">
+    <h1 id="title">Professional Legal Team</h1>
+    <p id="desc">Supported by high experience and strong integrity</p>
+</div>
+
+<!-- TEAM -->
+<div class="container">
+    <div class="team">
+
+        <!-- MEMBER 1 -->
+        <div class="member">
+            <img src="img/mahendra.jpg">
+            <h3>Achmad Mahendra, S.H., M.H., CLA</h3>
+            <span class="badge">Criminal Law</span>
+            <p>Specialist in criminal defense and litigation cases.</p>
+        </div>
+
+        <!-- MEMBER 2 -->
+        <div class="member">
+            <img src="img/arif.jpg">
+            <h3>Arif Sulaiman</h3>
+            <span class="badge">Business Law</span>
+            <p>Legal consultant for corporations and startups.</p>
+        </div>
+
+        <!-- MEMBER 3 -->
+        <div class="member">
+            <img src="img/org.png">
+            <h3></h3>
+            <span class="badge">Business Law</span>
+            <p>Legal consultant for corporations and startups.</p>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Mahendra & Partners
+</footer>
+
+<script>
+
+/* ANIMATION */
+gsap.to("#title", {opacity:1, y:0, duration:1});
+gsap.to("#desc", {opacity:1, y:0, duration:1, delay:0.3});
+
+gsap.utils.toArray(".member").forEach((el, i) => {
+    gsap.to(el, {
+        opacity:1,
+        y:0,
+        duration:0.8,
+        delay:i * 0.2,
+        ease:"power3.out"
+    });
+});
+
+</script>
+
+</body>
+</html>
